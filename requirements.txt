@@ -1,0 +1,15 @@
+# Versões do ambiente de desenvolvimento (Python 3.12.2, Windows 11).
+# torch: instale a versão com CUDA pelo índice do PyTorch, por exemplo
+#   pip install torch==2.3.1 --index-url https://download.pytorch.org/whl/cu121
+# (as runs da bateria foram treinadas com torch 2.9.0 + CUDA 12.8 numa NVIDIA L40S).
+torch==2.3.1
+numpy==1.26.4
+scipy==1.14.0
+pandas==2.2.2
+matplotlib==3.8.2
+shapely==2.0.7
+psutil==6.0.0
+
+# Só Windows, com o FEMM 4.2 instalado: geração do raw, torque --femm, timing e saturation --check-femm
+pyfemm==0.1.3; sys_platform == "win32"
+pywin32==306; sys_platform == "win32"

@@ -1,0 +1,168 @@
+"""
+Bateria BLDC_138x276 — 6 runs (3 archs × mse/mae, 500 épocas), alvo polar (Br, Bθ) do
+gabarito B suavizado do FEMM, entrada com correntes de fase (J [A/mm²], último canal de
+x_hw/elem_x/node_x). Cada run escrita por inteiro.
+
+Raw: data/raw/BLDC_138x276/ (6000 amostras, I_pico = 10 A) — scripts.generate_raw.
+Chunks: data/torch/data_chunks/BLDC_138x276/<arch>/ (188 chunks: 187×32 + 1×16) —
+python -m scripts.build_datasets. Split 60/30/10 por chunk (split_seed=12):
+round(188·0.6) = 113 treino, round(188·0.3) = 56 validação, 19 teste (complemento).
+Logs: data/logs/BLDC_138x276/<arch>/run_XXXX/.
+
+Ordem: FNO_BipartiteGNN → FNO_GNN → FNO2d.
+
+    python -m scripts.run_battery bldc [--dry-run]
+"""
+from src.configs.battery import BatteryCfg, BatteryRun
+from src.configs.training import NnCfg, FNOConfig, FNO_GNNConfig, FNO_BipartiteGNNConfig
+from src.configs.monitor import MonitorCfg
+from src.configs.loss import MseLossCfg, MaeLossCfg
+
+
+# ── FNO2d ─────────────────────────────────────────────────────────────────────
+def fno2d_mse(runs):
+    return NnCfg(
+        dataset='BLDC_138x276/FNO2d',
+        problem='BLDC_138x276',
+        lr=0.005, n_epochs=500,
+        scheduler='step', scheduler_step=100, scheduler_gamma=0.7,
+        batch_size=32, train_split=0.60, val_split=0.30, split_seed=12,
+        buffer_size=64, num_workers=2, prefetch_factor=2,
+        resume_run=None, resume_checkpoint='latest', resume_modified=False,
+        normalize=True,
+        arch_cfg=FNOConfig(
+            modes1=69, modes2=139, conv_width=8, conv_layers=4,
+            lift_width=64, lift_layers=3, proj_width=64, proj_layers=3,
+            data_res=(138, 276)),
+        loss_cfg=MseLossCfg(),
+        monitor_cfg=MonitorCfg(
+            checkpoint_every=10, early_stop_patience=10, early_stop_min_delta=1e-6,
+            gl_threshold=5.0, gl_patience=3, min_epochs=100,
+            save_best=True, metrics_every_epoch=True),
+    )
+
+
+def fno2d_mae(runs):
+    return NnCfg(
+        dataset='BLDC_138x276/FNO2d',
+        problem='BLDC_138x276',
+        lr=0.005, n_epochs=500,
+        scheduler='step', scheduler_step=100, scheduler_gamma=0.7,
+        batch_size=32, train_split=0.60, val_split=0.30, split_seed=12,
+        buffer_size=64, num_workers=2, prefetch_factor=2,
+        resume_run=None, resume_checkpoint='latest', resume_modified=False,
+        normalize=True,
+        arch_cfg=FNOConfig(
+            modes1=69, modes2=139, conv_width=8, conv_layers=4,
+            lift_width=64, lift_layers=3, proj_width=64, proj_layers=3,
+            data_res=(138, 276)),
+        loss_cfg=MaeLossCfg(),
+        monitor_cfg=MonitorCfg(
+            checkpoint_every=10, early_stop_patience=10, early_stop_min_delta=1e-6,
+            gl_threshold=5.0, gl_patience=3, min_epochs=100,
+            save_best=True, metrics_every_epoch=True),
+    )
+
+
+# ── FNO_GNN ───────────────────────────────────────────────────────────────────
+def fno_gnn_mse(runs):
+    return NnCfg(
+        dataset='BLDC_138x276/FNO_GNN',
+        problem='BLDC_138x276',
+        lr=0.003, n_epochs=500,
+        scheduler='step', scheduler_step=100, scheduler_gamma=0.8,
+        batch_size=32, train_split=0.60, val_split=0.30, split_seed=12,
+        buffer_size=64, num_workers=2, prefetch_factor=2,
+        resume_run=None, resume_checkpoint='latest', resume_modified=False,
+        normalize=True,
+        arch_cfg=FNO_GNNConfig(
+            fno_modes1=69, fno_modes2=139, fno_conv_width=6, fno_conv_layers=4,
+            fno_lift_width=64, fno_lift_layers=3, fno_proj_width=64, fno_proj_layers=3,
+            data_res=(138, 276), gnn_node_width=32, gnn_n_layers=3,),
+        loss_cfg=MseLossCfg(),
+        monitor_cfg=MonitorCfg(
+            checkpoint_every=10, early_stop_patience=10, early_stop_min_delta=1e-6,
+            gl_threshold=5.0, gl_patience=3, min_epochs=100,
+            save_best=True, metrics_every_epoch=True),
+    )
+
+
+def fno_gnn_mae(runs):
+    return NnCfg(
+        dataset='BLDC_138x276/FNO_GNN',
+        problem='BLDC_138x276',
+        lr=0.003, n_epochs=500,
+        scheduler='step', scheduler_step=100, scheduler_gamma=0.8,
+        batch_size=32, train_split=0.60, val_split=0.30, split_seed=12,
+        buffer_size=64, num_workers=2, prefetch_factor=2,
+        resume_run=None, resume_checkpoint='latest', resume_modified=False,
+        normalize=True,
+        arch_cfg=FNO_GNNConfig(
+            fno_modes1=69, fno_modes2=139, fno_conv_width=6, fno_conv_layers=4,
+            fno_lift_width=64, fno_lift_layers=3, fno_proj_width=64, fno_proj_layers=3,
+            data_res=(138, 276), gnn_node_width=32, gnn_n_layers=3,),
+        loss_cfg=MaeLossCfg(),
+        monitor_cfg=MonitorCfg(
+            checkpoint_every=10, early_stop_patience=10, early_stop_min_delta=1e-6,
+            gl_threshold=5.0, gl_patience=3, min_epochs=100,
+            save_best=True, metrics_every_epoch=True),
+    )
+
+
+# ── FNO_BipartiteGNN ──────────────────────────────────────────────────────────
+def bipartite_mse(runs):
+    return NnCfg(
+        dataset='BLDC_138x276/FNO_BipartiteGNN',
+        problem='BLDC_138x276',
+        lr=0.01, n_epochs=500,
+        scheduler='step', scheduler_step=100, scheduler_gamma=0.6,
+        batch_size=32, train_split=0.60, val_split=0.30, split_seed=12,
+        buffer_size=64, num_workers=2, prefetch_factor=2,
+        resume_run=None, resume_checkpoint='latest', resume_modified=False,
+        normalize=True,
+        arch_cfg=FNO_BipartiteGNNConfig(
+            fno_modes1=69, fno_modes2=139, fno_conv_width=6, fno_conv_layers=4,
+            fno_lift_width=64, fno_lift_layers=3, fno_proj_width=64, fno_proj_layers=3,
+            data_res=(138, 276), gnn_node_width=32, gnn_n_layers=3),
+        loss_cfg=MseLossCfg(),
+        monitor_cfg=MonitorCfg(
+            checkpoint_every=10, early_stop_patience=10, early_stop_min_delta=1e-6,
+            gl_threshold=5.0, gl_patience=3, min_epochs=100,
+            save_best=True, metrics_every_epoch=True),
+    )
+
+
+def bipartite_mae(runs):
+    return NnCfg(
+        dataset='BLDC_138x276/FNO_BipartiteGNN',
+        problem='BLDC_138x276',
+        lr=0.01, n_epochs=500,
+        scheduler='step', scheduler_step=100, scheduler_gamma=0.6,
+        batch_size=32, train_split=0.60, val_split=0.30, split_seed=12,
+        buffer_size=64, num_workers=2, prefetch_factor=2,
+        resume_run=None, resume_checkpoint='latest', resume_modified=False,
+        normalize=True,
+        arch_cfg=FNO_BipartiteGNNConfig(
+            fno_modes1=69, fno_modes2=139, fno_conv_width=6, fno_conv_layers=4,
+            fno_lift_width=64, fno_lift_layers=3, fno_proj_width=64, fno_proj_layers=3,
+            data_res=(138, 276), gnn_node_width=32, gnn_n_layers=3),
+        loss_cfg=MaeLossCfg(),
+        monitor_cfg=MonitorCfg(
+            checkpoint_every=10, early_stop_patience=10, early_stop_min_delta=1e-6,
+            gl_threshold=5.0, gl_patience=3, min_epochs=100,
+            save_best=True, metrics_every_epoch=True),
+    )
+
+
+BATTERY = BatteryCfg(
+    name='bldc',
+    n_repeats=1,
+    runs=[
+        BatteryRun('bipartite_mse', bipartite_mse),
+        BatteryRun('bipartite_mae', bipartite_mae),
+        BatteryRun('fno_gnn_mse',   fno_gnn_mse),
+        BatteryRun('fno_gnn_mae',   fno_gnn_mae),
+        BatteryRun('fno2d_mse',     fno2d_mse),
+        BatteryRun('fno2d_mae',     fno2d_mae),
+    ],
+)

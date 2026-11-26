@@ -1,0 +1,180 @@
+{
+ "sample_idx": 2184,
+ "loss": "mae",
+ "n_tri": 60320,
+ "n_tri_omega": 57893,
+ "selection": null,
+ "metric": "erro de superf\u00edcie de |B| em \u03a9 (superf\u00edcie nativa do modelo \u00d7 FEMM P1); L1_A, L2_A e B_ref s\u00f3 com os pontos de quadratura dos tri\u00e2ngulos em \u03a9",
+ "omega": {
+  "applied": true,
+  "rule": "regions.omega_mask (igual ao regions)",
+  "r_stator_inner": 30.0,
+  "r_rotor_outer": 45.0,
+  "labels_inner": [
+   41
+  ],
+  "labels_outer": [
+   43
+  ],
+  "area_inner_mm2": 91.87638950742766,
+  "area_outer_mm2": 143.7534274948262,
+  "area_inner_exact_mm2": 91.89158511750144,
+  "area_outer_exact_mm2": 143.72786390173303,
+  "centroid_r_inner": [
+   28.525213062608017,
+   29.98258405531464
+  ],
+  "centroid_r_outer": [
+   45.01530278582239,
+   46.47309139376286
+  ],
+  "n_elems_excluded": 2427,
+  "area_total_mm2": 1413.667251518904
+ },
+ "runs": {
+  "FNO2d": {
+   "run_dir": "data\\logs\\BLDC_138x276\\FNO2d\\run_0002",
+   "epoch": 209
+  },
+  "FNO_GNN": {
+   "run_dir": "data\\logs\\BLDC_138x276\\FNO_GNN\\run_0002",
+   "epoch": 239
+  },
+  "FNO_BipartiteGNN": {
+   "run_dir": "data\\logs\\BLDC_138x276\\FNO_BipartiteGNN\\run_0002",
+   "epoch": 109
+  },
+  "FNO_SplitGNN": {
+   "run_dir": "data\\logs\\BLDC_138x276\\FNO_SplitGNN\\run_0002",
+   "epoch": 149
+  }
+ },
+ "erros": {
+  "FNO2d": {
+   "surface_kind": "grade",
+   "B_ref_T": 0.624749095892453,
+   "L1_A_T": 0.03270913754678597,
+   "L1_A_pct": 5.235563806628808,
+   "L2_A_T": 0.1003120964879983,
+   "L2_A_pct": 16.056381217279338
+  },
+  "FNO_GNN": {
+   "surface_kind": "P1_nos",
+   "B_ref_T": 0.6247490958247338,
+   "L1_A_T": 0.039185918757960736,
+   "L1_A_pct": 6.272264981229184,
+   "L2_A_T": 0.10106997396658297,
+   "L2_A_pct": 16.17769031472708
+  },
+  "FNO_BipartiteGNN": {
+   "surface_kind": "P0_elem",
+   "B_ref_T": 0.6247490958247338,
+   "L1_A_T": 0.028363251018966532,
+   "L1_A_pct": 4.539942707964081,
+   "L2_A_T": 0.043015247478198994,
+   "L2_A_pct": 6.885203638656633
+  },
+  "FNO_SplitGNN": {
+   "surface_kind": "P1_mat",
+   "B_ref_T": 0.6247490958247338,
+   "L1_A_T": 0.01676289659854254,
+   "L1_A_pct": 2.6831405936512436,
+   "L2_A_T": 0.02529512499671517,
+   "L2_A_pct": 4.048845395017815
+  }
+ },
+ "checks": {
+  "FNO2d": {
+   "L1_A_from_e_tri_area": 0.03270913754197914,
+   "L1_A_from_e_tri_sumw": 0.032709137540972474,
+   "rel_diff_area": 1.4695678007825563e-10,
+   "rel_diff_sumw": 1.7773305049928467e-10,
+   "regions_L1_A_pct": 5.235563805698277,
+   "regions_L2_A_pct": 16.05638121021964,
+   "regions_B_ref": 0.624749095892453,
+   "rel_diff_regions_L1": 1.7773271743237729e-10
+  },
+  "FNO_GNN": {
+   "L1_A_from_e_tri_area": 0.039185918653109025,
+   "L1_A_from_e_tri_sumw": 0.039185918757960736,
+   "rel_diff_area": 2.675749732894417e-09,
+   "rel_diff_sumw": 0.0,
+   "regions_L1_A_pct": 6.272264800721248,
+   "regions_L2_A_pct": 16.17769027932741,
+   "regions_B_ref": 0.6247490958247338,
+   "rel_diff_regions_L1": 2.8778748384361563e-08
+  },
+  "FNO_BipartiteGNN": {
+   "L1_A_from_e_tri_area": 0.028363251043681204,
+   "L1_A_from_e_tri_sumw": 0.02836325101896651,
+   "rel_diff_area": 8.713625376799428e-10,
+   "rel_diff_sumw": 7.771561172376096e-16,
+   "regions_L1_A_pct": 4.53994275443956,
+   "regions_L2_A_pct": 6.885203706818093,
+   "regions_B_ref": 0.6247490958247338,
+   "rel_diff_regions_L1": 1.0237018788217256e-08
+  },
+  "FNO_SplitGNN": {
+   "L1_A_from_e_tri_area": 0.016762896592805665,
+   "L1_A_from_e_tri_sumw": 0.016762896598542538,
+   "rel_diff_area": 3.422365724148335e-10,
+   "rel_diff_sumw": 2.220446049250313e-16,
+   "regions_L1_A_pct": 2.6831405621052262,
+   "regions_L2_A_pct": 4.0488452507375605,
+   "regions_B_ref": 0.6247490958247338,
+   "rel_diff_regions_L1": 1.1757124274147657e-08
+  },
+  "piso_grade": {
+   "L1_A_from_e_tri_area": 0.022850420997799485,
+   "L1_A_from_e_tri_sumw": 0.022850420997050768,
+   "rel_diff_area": 1.4396728253984747e-10,
+   "rel_diff_sumw": 1.7673329466560972e-10
+  }
+ },
+ "floor_grade": {
+  "surface_kind": "grade",
+  "B_ref_T": 0.624749095892453,
+  "L1_A_T": 0.022850421001089197,
+  "L1_A_pct": 3.6575356653293607,
+  "L2_A_T": 0.09732473404958393,
+  "L2_A_pct": 15.578211267445809
+ },
+ "vmax_T": 0.96,
+ "vmax_rule": "p99 de e_tri das 4 archs em \u03a9, para cima em 0,01 T",
+ "p99_T": 0.9544231693238647,
+ "vmax_auto_T": 0.96,
+ "above_vmax": {
+  "FNO2d": {
+   "tri_frac": 0.035444699704627505,
+   "area_frac": 0.0009773629685255782
+  },
+  "FNO_GNN": {
+   "tri_frac": 0.00426649163111257,
+   "area_frac": 0.0003871575095388036
+  },
+  "FNO_BipartiteGNN": {
+   "tri_frac": 5.181973641027413e-05,
+   "area_frac": 2.2976969466806777e-08
+  },
+  "FNO_SplitGNN": {
+   "tri_frac": 0.0,
+   "area_frac": 0.0
+  }
+ },
+ "figure_article": {
+  "path": "docs\\figures\\erro_dominio.pdf",
+  "cmap": "viridis",
+  "panels": [
+   "FNO2d",
+   "FNO_GNN",
+   "FNO_Bipartite",
+   "FNO_SplitGNN"
+  ]
+ },
+ "figure_ref": {
+  "path": "docs\\figures\\campo_referencia.pdf",
+  "cmap": "viridis",
+  "vmax_T": 2.5,
+  "field": "|B| do FEMM suavizado, m\u00e9dia por tri\u00e2ngulo nos pontos de quadratura da malha"
+ }
+}

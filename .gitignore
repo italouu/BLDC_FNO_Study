@@ -1,0 +1,80 @@
+.venv/
+.claude/
+.vscode/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+
+# data/: tudo fora do git (inclui data/_arquivado_vertices_postbase/ e qualquer pasta nova),
+# exceto os .gitkeep das pastas abaixo
+/data/*
+!/data/raw/
+!/data/temp/
+!/data/torch/
+/data/torch/*
+!/data/torch/data_chunks/
+!/data/logs/
+
+# dados brutos — ignorar tudo, manter estrutura via .gitkeep
+/data/raw/*
+!/data/raw/.gitkeep
+
+# temporários (FEMM, parse do .ans, testes de equivalência)
+/data/temp/*
+!/data/temp/.gitkeep
+
+# chunks de treino — ignorar tudo, manter estrutura via .gitkeep
+/data/torch/data_chunks/*
+!/data/torch/data_chunks/.gitkeep
+
+# logs de treino — ignorar runs (checkpoints .pth, metrics), manter estrutura via .gitkeep
+/data/logs/*
+!/data/logs/.gitkeep
+# logs e chunks retirados do código (FNO_BipartiteGNN de vértices e GNN_PostBase)
+/data/_arquivado_vertices_postbase/
+
+CLAUDE.md
+tests
+
+# pós-processamento: figuras fora do git (só os dados ficam versionados)
+/resultados/*/plots/
+
+# resultados do pós-processamento: fora do git, exceto os 13 arquivos que make_figures e
+# make_tables leem (as pastas no caminho são reabertas só para alcançá-los; o resto continua
+# ignorado)
+/resultados/*
+!/resultados/BLDC_138x276/
+/resultados/BLDC_138x276/*
+!/resultados/BLDC_138x276/dados/
+/resultados/BLDC_138x276/dados/*
+!/resultados/BLDC_138x276/dados/surface_error/
+!/resultados/BLDC_138x276/dados/torque/
+/resultados/BLDC_138x276/dados/surface_error/*
+/resultados/BLDC_138x276/dados/torque/*
+!/resultados/BLDC_138x276/dados/torque/scatter_all/
+/resultados/BLDC_138x276/dados/torque/scatter_all/*
+!/resultados/BLDC_138x276/dados/regions.json
+!/resultados/BLDC_138x276/dados/regions_gap_fe.json
+!/resultados/BLDC_138x276/dados/gap_wave.json
+!/resultados/BLDC_138x276/dados/saturation.json
+!/resultados/BLDC_138x276/dados/timing.json
+!/resultados/BLDC_138x276/dados/train_table.json
+!/resultados/BLDC_138x276/dados/surface_error/sample_002184_mae.npz
+!/resultados/BLDC_138x276/dados/surface_error/sample_002184_mae.json
+!/resultados/BLDC_138x276/dados/torque/theta_e_batch_mse_summary.json
+!/resultados/BLDC_138x276/dados/torque/theta_e_batch_mae_summary.json
+!/resultados/BLDC_138x276/dados/torque/scatter_all/scatter_mse.json
+!/resultados/BLDC_138x276/dados/torque/scatter_all/scatter_mae.json
+!/resultados/BLDC_138x276/dados/torque/scatter_all/flux_arc_table.json
+
+# arquivos compactados soltos em data/
+/data/*.zip
+
+# figuras do artigo: geradas por scripts/make_figures.py (proveniência em <nome>.json);
+# a única figura estática (motor_geometry.png) fica versionada em docs/static/
+/docs/figures/
+/docs/figures_en/
+
+# código e resultados retirados do versionamento (não usados pelo artigo atual): só local
+/legacy/
